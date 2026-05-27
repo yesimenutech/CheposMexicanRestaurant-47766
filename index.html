@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chepo's Mexican Restaurant - Authentic Mexican Food.">
+    <meta name="keywords" content="mexican food, restaurant, Chepo's, San Marcos, tacos, authentic mexican">
+    <meta name="author" content="Chepo's Mexican Restaurant">
+    <title>Chepo's Mexican Restaurant</title>
+    <link rel="icon" id="favicon" type="image/png" href="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911797/ly724xazfpreq7hkbcbl.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #c8102e; /* Rojo */
+            --color-primary-hover: #9b0c23; /* Rojo oscuro */
+            --color-text-dark: #1a1a1a; /* Negro un poco más suave */
+            --color-text-light: #4a4a4a; /* Gris oscuro para textos largos */
+            --color-white: #ffffff;
+            --color-background: #f2ebd9; /* Color hueso amarillo opaco */
+            --color-footer: #111111; /* Negro */
+            --font-serif: 'PT Serif', Georgia, serif;
+            --font-sans: 'Open Sans', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--color-text-dark);
+            background-color: var(--color-background);
+            overflow-x: hidden;
+        }
+
+        /* Utilidad de patrón de fondo elegante */
+        .pattern-bg {
+            background-color: var(--color-background);
+            /* Patrón sutil para no dejar el fondo plano */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d9cbb0' fill-opacity='0.25'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-sans);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            letter-spacing: 1px;
+            transition: color 0.3s ease, transform 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--color-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--color-primary-hover);
+        }
+
+        .navbar-toggler {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .toggler-icon {
+            width: 30px;
+            height: 3px;
+            background-color: var(--color-primary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section Parallax */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911496/x2qjyyem7slw5ku7hxjj.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efecto Parallax */
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7)); /* Degradado más elegante */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--color-white);
+            padding: 0 20px;
+            max-width: 900px;
+            transform: translateY(20px);
+        }
+
+        .hero-logo-container {
+            margin-bottom: 30px;
+            filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.5));
+        }
+
+        .hero-logo {
+            max-height: 200px;
+            width: auto;
+            margin: 0 auto;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            margin-top: 30px;
+        }
+
+        .hero-address {
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--color-white);
+            margin-top: 20px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 42px;
+            font-style: italic;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .section-title.centered {
+            text-align: center;
+        }
+
+        .section-subtitle-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .section-subtitle-container.centered {
+            justify-content: center;
+        }
+
+        .line-small {
+            width: 40px;
+            height: 3px;
+            background-color: var(--color-primary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-primary);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        /* Estilo superpuesto para imágenes de About */
+        .about-images {
+            position: relative;
+            height: 500px;
+        }
+
+        .about-image {
+            position: absolute;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            object-fit: cover;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        #about-img-1 {
+            width: 75%;
+            height: 350px;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        #about-img-2 {
+            width: 60%;
+            height: 300px;
+            bottom: 0;
+            right: 0;
+            z-index: 2;
+            border: 10px solid var(--color-background); /* Marco dinámico */
+        }
+
+        .about-image:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+            z-index: 3;
+        }
+
+        /* Divisor SVG entre secciones */
+        .wave-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: translateY(1px); /* Previene línea blanca */
+        }
+
+        .wave-divider svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 60px;
+        }
+
+        .wave-divider .shape-fill {
+            fill: var(--color-white); /* Conecta con el fondo de la galería */
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 100px 0;
+            background-color: var(--color-white);
+            position: relative;
+        }
+
+        #gallery-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .gallery-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.06);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .info-box {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--color-white);
+            padding: 60px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            border-radius: 15px;
+            text-align: center;
+            border-top: 6px solid var(--color-primary);
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .info-item {
+            padding: 20px;
+        }
+
+        .info-item h4 {
+            font-family: var(--font-sans);
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-text-dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .info-item h4::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 2px;
+            background-color: var(--color-primary);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .info-item p {
+            color: var(--color-text-light);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--color-footer);
+            padding: 80px 0 60px;
+            color: #b3b3b3;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-family: var(--font-sans);
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-white);
+            margin-bottom: 25px;
+        }
+
+        .footer-col p {
+            font-size: 15px;
+            line-height: 2;
+            margin-bottom: 10px;
+        }
+
+        #social-icons {
+            margin-top: 25px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        #social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            color: #b3b3b3;
+            transition: all 0.3s ease;
+        }
+
+        #social-icons a:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white) !important;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 56px; }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-text { text-align: center; }
+            .section-subtitle-container { justify-content: center; }
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .info-box { padding: 40px 20px; }
+            .wave-divider svg { height: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-toggler { display: flex; }
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background-color: var(--color-white);
+                padding: 30px;
+                gap: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.4s ease;
+            }
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            .hero-title { font-size: 42px; }
+            .about-images {
+                height: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+            .about-image {
+                position: static;
+                width: 100% !important;
+                height: auto !important;
+                border: none !important;
+            }
+            #gallery-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 32px; }
+            .section-title { font-size: 32px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            #gallery-container { grid-template-columns: 1fr; }
+        }
+
+        /* Animaciones base */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-up {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        /* Scrollbar personalizado */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--color-background); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 6px;
+            border: 3px solid var(--color-background);
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-primary-hover); }
+    </style>
+    <script>
+        window.MENU_TECH_STATE = {
+            "lang":"en",
+            "showReservations":false,
+            "showAbout":true,
+            "showPromo":false,
+            "showGallery":true,
+            "showCatering":false,
+            "showInfo":true,
+            "showDelivery":false,
+            "cuid":"00000000000000",
+            "ruid":"0000000000000",
+            "title":"Chepo's Mexican Restaurant",
+            "logoImg":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911797/ly724xazfpreq7hkbcbl.png",
+            "heroAddress":"1400 Ranch Rd 12, San Marcos, TX 78666, United States",
+            "heroImg":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911496/x2qjyyem7slw5ku7hxjj.jpg",
+            "aboutImg1":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911502/i6bf7zpnvn2jb4gs9rmu.jpg",
+            "aboutImg2":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911505/hv3uob6hdprqckajvwwz.jpg",
+            "gallery":[
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911481/nd8kmszv9dovilf3hfix.jpg",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911482/fc94oroshxgh5rijeeds.jpg",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911482/aid1szs1rng1wgrvfmv7.jpg",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911483/cq6sjl4n0caw80xr6igz.jpg",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911484/fdbtssrobmhyyymr39o5.jpg",
+                "https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911485/un9c8scb0dimhubl7g0m.jpg"
+            ],
+            "contact":{
+                "phone":"512-878-0804",
+                "address":"1400 Ranch Rd 12, San Marcos, TX 78666, United States",
+                "hours":"Monday – Saturday: 7:00 AM – 9:00 PM<br>Sunday: Closed – Family Sunday"
+            },
+            "socials":[
+                {"platform":"instagram","url":"https://www.instagram.com/cheposmexicanrestaurant01/"},
+                {"platform":"facebook","url":"https://www.facebook.com/cheposmexicanrest"},
+                {"platform":"tiktok","url":"https://www.tiktok.com/@cheposmexicanrest"}
+            ],
+            "info":{
+                "hours":"Monday – Saturday: 7:00 AM – 9:00 PM<br>Sunday: Closed – Family Sunday",
+                "phone":"512-878-0804",
+                "address":"1400 Ranch Rd 12, San Marcos, TX 78666, United States"
+            }
+        };
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="navbar-brand" id="nav-brand">Chepo's Mexican Restaurant</a>
+            <button class="navbar-toggler" id="navbar-toggler" aria-label="Toggle navigation">
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-es="Inicio" data-en="Home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#gallery-section" class="nav-link" data-es="Galería" data-en="Gallery">Gallery</a>
+                </li>
+                <li class="nav-item" style="display: flex; align-items: center; gap: 10px; margin-left: 10px; border-left: 1px solid #ccc; padding-left: 20px;">
+                    <span id="lang-es" style="cursor: pointer; font-weight: 400; color: #999; font-size: 13px; transition: 0.3s;">ES</span>
+                    <span style="color: #ccc;">|</span>
+                    <span id="lang-en" style="cursor: pointer; font-weight: 700; color: var(--color-primary); font-size: 13px; transition: 0.3s;">EN</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content animate-up">
+            <div class="hero-logo-container">
+                <img src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911797/ly724xazfpreq7hkbcbl.png" id="hero-logo" alt="Logo" class="hero-logo">
+            </div>
+            <div class="hero-buttons">
+                <script src="https://www.fbgcdn.com/embedder/js/ewm2.js"></script>
+
+                <script src="https://menutech.xyz/menutechUI.min.js"></script>
+
+                <menutech-orders id="hero-orders" cuid="00000000000000" ruid="0000000000000" background="#c8102e" color="#ffffff" data-glf-cuid="00000000000000" data-glf-ruid="0000000000000">
+                </menutech-orders>
+
+                <div id="hero-reservations-wrapper" style="display: none;">
+                    <menutech-reservations id="hero-reservations" cuid="00000000000000" ruid="0000000000000" background="#111111" color="#ffffff" data-glf-cuid="00000000000000" data-glf-ruid="0000000000000" data-glf-reservation="true">
+                    </menutech-reservations>
+                </div>
+
+                <script>
+                setTimeout(() => { if(window.glfBindButtons) window.glfBindButtons(); }, 1000);
+                </script>
+            </div>
+            <p class="hero-address" id="hero-address">1400 Ranch Rd 12, San Marcos, TX 78666, United States</p>
+        </div>
+    </header>
+
+    <section class="about-section pattern-bg" id="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2 class="section-title" id="about-title" data-es="Somos Chepo's Mexican Restaurant" data-en="We are Chepo's Mexican Restaurant">We are Chepo's Mexican Restaurant</h2>
+                    <span class="section-subtitle-container">
+                        <span class="line-small"></span>
+                        <span class="section-subtitle" id="about-subtitle" data-es="Sobre Nosotros" data-en="About Us">About Us</span>
+                    </span>
+                    <p id="about-p1" data-es="En Chepo's Mexican Restaurant, nos enorgullece llevar a nuestros invitados comida mexicana vibrante y auténtica, elaborada con cuidado y rica tradición culinaria. Cada plato que servimos está lleno de sabores audaces y preparado para brindar una experiencia gastronómica memorable. Estamos seguros de que se irá satisfecho." data-en="At Chepo's Mexican Restaurant, we take pride in bringing our guests vibrant and authentic Mexican cuisine, crafted with care and rich culinary tradition. Every dish we serve is full of bold flavors and prepared to deliver a memorable dining experience. We are confident you will leave satisfied.">At Chepo's Mexican Restaurant, we take pride in bringing our guests vibrant and authentic Mexican cuisine, crafted with care and rich culinary tradition. Every dish we serve is full of bold flavors and prepared to deliver a memorable dining experience. We are confident you will leave satisfied.</p>
+                    <p id="about-p2" data-es="El secreto de nuestro éxito es simple: crear comidas excepcionales utilizando ingredientes frescos y de alta calidad que capturan la verdadera esencia de la cocina mexicana en cada bocado." data-en="The secret to our success is simple: creating exceptional meals using fresh, high-quality ingredients that capture the true essence of Mexican cooking in every bite.">The secret to our success is simple: creating exceptional meals using fresh, high-quality ingredients that capture the true essence of Mexican cooking in every bite.</p>
+                    <p id="about-p3" data-es="Nuestra misión es ayudarle a saborear los momentos que realmente importan. Disfrute de buena comida. Beba una bebida refrescante. Y sobre todo, relájese y siéntase como en casa. Apreciamos sinceramente su continuo apoyo y confianza." data-en="Our mission is to help you savor the moments that truly matter. Enjoy great food. Sip on a refreshing drink. And above all, unwind and feel at home. We sincerely appreciate your continued support and trust.">Our mission is to help you savor the moments that truly matter. Enjoy great food. Sip on a refreshing drink. And above all, unwind and feel at home. We sincerely appreciate your continued support and trust.</p>
+                </div>
+                <div class="about-images">
+                    <img id="about-img-1" src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911502/i6bf7zpnvn2jb4gs9rmu.jpg" alt="Mexican Food" class="about-image">
+                    <img id="about-img-2" src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1779911505/hv3uob6hdprqckajvwwz.jpg" alt="Mexican Food" class="about-image">
+                </div>
+            </div>
+        </div>
+        <div class="wave-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C79.81,118.84,158.8,111.45,231.57,96.5,263.15,90.02,293.43,76.51,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="gallery-section">
+        <div class="container">
+            <h2 class="section-title centered" id="gallery-title" data-es="Deliciosa Comida Mexicana" data-en="Delicious Mexican Food">Delicious Mexican Food</h2>
+            <span class="section-subtitle-container centered">
+                <span class="line-small"></span>
+                <span class="section-subtitle" id="gallery-subtitle" data-es="Amor al Primer Bocado" data-en="Love At First Bite">Love At First Bite</span>
+            </span>
+            
+            <div id="gallery-container">
+                </div>
+        </div>
+    </section>
+
+    <section class="info-section pattern-bg" id="info-section">
+        <div class="container">
+            <div class="info-box">
+                <h2 class="section-title centered" id="info-title" data-es="Información" data-en="Information">Information</h2>
+                <span class="section-subtitle-container centered">
+                    <span class="line-small"></span>
+                    <span class="section-subtitle" id="info-subtitle" data-es="Visítanos" data-en="Visit Us">Visit Us</span>
+                </span>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4 data-es="Horarios" data-en="Opening Hours">Opening Hours</h4>
+                        <p id="info-hours" data-es="Lunes - Sábado: 7:00 AM - 9:00 PM<br>Domingo: Cerrado - Domingo Familiar" data-en="Monday - Saturday: 7:00 AM - 9:00 PM<br>Sunday: Closed - Family Sunday">Monday - Saturday: 7:00 AM - 9:00 PM<br>Sunday: Closed - Family Sunday</p>
+                    </div>
+                    <div class="info-item">
+                        <h4 data-es="Teléfono" data-en="Phone">Phone</h4>
+                        <p id="info-phone">512-878-0804</p>
+                    </div>
+                    <div class="info-item">
+                        <h4 data-es="Dirección" data-en="Address">Address</h4>
+                        <p id="info-address">1400 Ranch Rd 12, San Marcos, TX 78666, United States</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-title" data-es="Contáctanos" data-en="Contact Us">Contact Us</h4>
+                    <p id="footer-address">1400 Ranch Rd 12, San Marcos, TX 78666, United States</p>
+                    <p id="footer-phone" data-es="Teléfono: 512-878-0804" data-en="Phone: 512-878-0804">Phone: 512-878-0804</p>
+                    <div id="social-icons">
+                        </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title" data-es="Horarios" data-en="Opening Hours">Opening Hours</h4>
+                    <p id="footer-hours" data-es="Lunes - Sábado: 7:00 AM - 9:00 PM<br>Domingo: Cerrado - Domingo Familiar" data-en="Monday - Saturday: 7:00 AM - 9:00 PM<br>Sunday: Closed - Family Sunday">Monday - Saturday: 7:00 AM - 9:00 PM<br>Sunday: Closed - Family Sunday</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* Menutech bilingual and dynamic content logic */
+        const SOCIAL_ICONS = {
+            instagram: `<svg style="width:20px;height:20px;fill:currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
+            facebook: `<svg style="width:20px;height:20px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>`,
+            whatsapp: `<svg style="width:20px;height:20px;fill:currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.81 9.81 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.22 8.22 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.44 0-2.85-.38-4.1-1.11l-.29-.17-3.06.81.82-2.98-.19-.3a8.22 8.22 0 0 1-1.26-4.48c0-4.54 3.7-8.23 8.24-8.23m-3.85 3.09c-.21 0-.45.03-.66.24-.21.21-.81.79-.81 1.94s.84 2.25.96 2.41c.12.16 1.63 2.49 3.96 3.5.55.24 1 .38 1.34.49.56.18 1.07.15 1.48.09.45-.06 1.39-.57 1.58-1.12.2-.55.2-1.02.14-1.12-.06-.1-.21-.16-.45-.27-.24-.12-1.39-.69-1.61-.77-.22-.08-.37-.12-.53.12-.16.24-.61.77-.75.93-.14.16-.27.18-.51.06-.24-.12-.99-.36-1.89-1.16-.7-.62-1.17-1.39-1.31-1.63-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.15.16-.25.24-.42.08-.17.04-.32-.02-.45-.06-.13-.53-1.28-.73-1.75-.19-.48-.39-.41-.53-.42l-.44-.01Z"/></svg>`,
+            tiktok: `<svg style="width:20px;height:20px;fill:currentColor" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>`
+        };
+
+        let currentLang = 'en';
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-es]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) {
+                    el.innerHTML = text;
+                }
+            });
+
+            // Update switch UI
+            const esBtn = document.getElementById('lang-es');
+            const enBtn = document.getElementById('lang-en');
+            if (!esBtn || !enBtn) return;
+
+            if (lang === 'es') {
+                esBtn.style.fontWeight = '700'; esBtn.style.color = 'var(--color-primary)';
+                enBtn.style.fontWeight = '400'; enBtn.style.color = '#999';
+            } else {
+                enBtn.style.fontWeight = '700'; enBtn.style.color = 'var(--color-primary)';
+                esBtn.style.fontWeight = '400'; esBtn.style.color = '#999';
+            }
+        }
+
+        function updateUI(data) {
+            if (!data) return;
+
+            // Language switch
+            if (data.lang) applyLanguage(data.lang);
+
+            // Title
+            if (data.title) {
+                const navBrand = document.getElementById('nav-brand');
+                if (navBrand) navBrand.textContent = data.title;
+            }
+
+            // Logo & Favicon
+            if (data.logoImg) {
+                const logo = document.getElementById('hero-logo');
+                const favicon = document.getElementById('favicon');
+                if (logo) logo.src = data.logoImg;
+                if (favicon) favicon.href = data.logoImg;
+            }
+
+            // Hero Address
+            if (data.heroAddress !== undefined) {
+                const addr = document.getElementById('hero-address');
+                if (addr) addr.textContent = data.heroAddress;
+            }
+
+            // Hero Buttons (Menutech CUID/RUID)
+            const cuid = data.cuid || '';
+            const ruid = data.ruid || '';
+
+            const ordersBtn = document.querySelector('menutech-orders');
+            if (ordersBtn) {
+                const newOrdersBtn = document.createElement('menutech-orders');
+                newOrdersBtn.setAttribute('cuid', cuid);
+                newOrdersBtn.setAttribute('ruid', ruid);
+                newOrdersBtn.setAttribute('background', '#c8102e');
+                newOrdersBtn.setAttribute('color', '#ffffff');
+                newOrdersBtn.setAttribute('data-glf-cuid', cuid);
+                newOrdersBtn.setAttribute('data-glf-ruid', ruid);
+                ordersBtn.parentNode.replaceChild(newOrdersBtn, ordersBtn);
+            }
+
+            const resWrapper = document.getElementById('hero-reservations-wrapper');
+            if (resWrapper) {
+                resWrapper.style.setProperty('display', (data.showReservations !== false) ? 'inline-block' : 'none', 'important');
+                const resBtn = resWrapper.querySelector('menutech-reservations');
+                if (resBtn) {
+                    const newResBtn = document.createElement('menutech-reservations');
+                    newResBtn.setAttribute('cuid', cuid);
+                    newResBtn.setAttribute('ruid', ruid);
+                    newResBtn.setAttribute('background', '#111111');
+                    newResBtn.setAttribute('color', '#ffffff');
+                    newResBtn.setAttribute('data-glf-cuid', cuid);
+                    newResBtn.setAttribute('data-glf-ruid', ruid);
+                    newResBtn.setAttribute('data-glf-reservation', 'true');
+                    resBtn.parentNode.replaceChild(newResBtn, resBtn);
+                }
+            }
+
+            if (window.glfBindButtons) window.glfBindButtons();
+
+            // Hero
+            if (data.heroImg) {
+                const heroSection = document.getElementById('hero-section');
+                if (heroSection) heroSection.style.backgroundImage = `url('${data.heroImg}')`;
+            }
+
+            // Section Images
+            if (data.aboutImg1) {
+                const img = document.getElementById('about-img-1');
+                if (img) img.src = data.aboutImg1;
+            }
+            if (data.aboutImg2) {
+                const img = document.getElementById('about-img-2');
+                if (img) img.src = data.aboutImg2;
+            }
+
+            // Info Section Sync
+            if (data.info) {
+                const phoneEl = document.getElementById('info-phone');
+                const addressEl = document.getElementById('info-address');
+
+                if (phoneEl) phoneEl.textContent = data.info.phone || '';
+                if (addressEl) addressEl.textContent = data.info.address || '';
+
+                // Sync to footer
+                const fAddress = document.getElementById('footer-address');
+                if (fAddress) fAddress.textContent = data.info.address || '';
+            }
+
+            // Socials
+            if (data.socials) {
+                const container = document.getElementById('social-icons');
+                if (container) {
+                    container.innerHTML = data.socials.map(s => `
+                        <a href="${s.url}" target="_blank" aria-label="${s.platform}">
+                            ${SOCIAL_ICONS[s.platform] || ''}
+                        </a>
+                    `).join('');
+                }
+            }
+
+            // Gallery
+            if (data.gallery) {
+                const container = document.getElementById('gallery-container');
+                if (container) {
+                    container.innerHTML = data.gallery.map(img => `
+                        <img src="${img}" class="gallery-img" alt="Gallery Image">
+                    `).join('');
+                }
+            }
+        }
+
+        // Listen for editor updates
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'UPDATE_CONTENT') {
+                updateUI(event.data.data);
+            }
+        });
+
+        // Initialize from embedded state
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.MENU_TECH_STATE) {
+                updateUI(window.MENU_TECH_STATE);
+                applyLanguage(window.MENU_TECH_STATE.lang || 'en');
+            }
+
+            const esBtn = document.getElementById('lang-es');
+            const enBtn = document.getElementById('lang-en');
+            if (esBtn) esBtn.addEventListener('click', () => applyLanguage('es'));
+            if (enBtn) enBtn.addEventListener('click', () => applyLanguage('en'));
+
+            // Click-to-Locate feature
+            document.body.addEventListener('click', (e) => {
+                let target = e.target;
+                while (target && target !== document.body) {
+                    if (target.id && (
+                        target.id === 'nav-brand' ||
+                        target.id === 'hero-logo' ||
+                        target.id === 'hero-section' ||
+                        target.id === 'hero-orders' ||
+                        target.id === 'hero-reservations' ||
+                        target.id === 'hero-address' ||
+                        target.id.startsWith('about-') ||
+                        target.id === 'gallery-container' ||
+                        target.id === 'info-section' ||
+                        target.id.startsWith('info-') ||
+                        target.id.startsWith('footer-') ||
+                        target.id === 'social-icons'
+                    )) {
+                        window.parent.postMessage({ type: 'SCROLL_TO', id: target.id }, '*');
+                        break;
+                    }
+                    target = target.parentElement;
+                }
+            });
+        });
+
+        // Navbar Toggle for Mobile
+        const navbarToggler = document.getElementById('navbar-toggler');
+        const navMenu = document.getElementById('nav-menu');
+
+        navbarToggler.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+
+            // Animate hamburger icon
+            const icons = navbarToggler.querySelectorAll('.toggler-icon');
+            icons.forEach((icon, index) => {
+                if (navMenu.classList.contains('active')) {
+                    if (index === 0) icon.style.transform = 'rotate(45deg) translate(5px, 5px)';
+                    else if (index === 1) icon.style.opacity = '0';
+                    else if (index === 2) icon.style.transform = 'rotate(-45deg) translate(5px, -5px)';
+                } else {
+                    icon.style.transform = 'none';
+                    icon.style.opacity = '1';
+                }
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navbarToggler.contains(e.target) && !navMenu.contains(e.target)) {
+                navMenu.classList.remove('active');
+                const icons = navbarToggler.querySelectorAll('.toggler-icon');
+                icons.forEach(icon => {
+                    icon.style.transform = 'none';
+                    icon.style.opacity = '1';
+                });
+            }
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.05)';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Add initial states for animation
+        document.querySelectorAll('.about-grid, #gallery-container, .info-box').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
